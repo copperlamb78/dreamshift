@@ -359,6 +359,7 @@ export function pauseShare(id: string): boolean {
   if (!found) return false;
   if (found.paused) return true;
   save(list.map((s) => (s.id === id ? { ...s, paused: true } : s)));
+  endShareConnections({ id });
   return true;
 }
 

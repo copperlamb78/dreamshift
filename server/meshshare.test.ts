@@ -461,7 +461,7 @@ test('an open stream through a share ends when the share is deleted or its perso
     const more = aliceOnB.next();
     for (const r of streams) if (!r.destroyed) r.write('data: more\n\n');
     await more;
-    endShareConnections({ id: b.id });
+    assert.equal(pauseShare(b.id), true);
     await aliceOnB.ended;
   } finally {
     front.closeAllConnections();
