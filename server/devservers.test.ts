@@ -90,6 +90,10 @@ test('devUrl: the config url, else localhost', () => {
   const [c] = parseLaunch(JSON.stringify({ configurations: [{ name: 'w', runtimeExecutable: 'x', port: 5774 }] })).configs;
   assert.equal(devUrl(c, 5774), 'http://localhost:5774');
   assert.equal(devUrl({ ...c, url: 'http://app.example.com:5774/x' }, 5775), 'http://app.example.com:5775/x');
+  assert.equal(devUrl({ ...c, url: 'http://app.example.com:5774' }, 5775), 'http://app.example.com:5775');
+  assert.equal(devUrl({ ...c, url: 'http://[::1]:5774/x' }, 5775), 'http://[::1]:5775/x');
+  assert.equal(devUrl({ ...c, url: 'http://app.example.com:57740/x' }, 5775), 'http://app.example.com:57740/x');
+  assert.equal(devUrl({ ...c, url: 'http://app.example.com/item:5774' }, 5775), 'http://app.example.com/item:5774');
   assert.equal(devUrl({ ...c, port: undefined }, undefined), null);
 });
 
